@@ -1,39 +1,181 @@
-<!doctype html>
-<html>
-
+<!DOCTYPE html>
+<html lang="fr">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <title>TP4</title>
-    <meta name="description" content="">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <!-- Place favicon.ico in the root directory -->
+    <title>TP AW 4 - Formulaire</title>
 
-    <style>
-        body {
-            background-color: #e9ebee;
-            font-family: system, -apple-system, ".SFNSText-Regular", "San Francisco", "Roboto", "Segoe UI", "Helvetica Neue", "Lucida Grande", sans-serif;
-            font-size: 16px;
-            margin: 0 auto;
-            max-width: 800px;
-        }
-    </style>
-
-    <!-- Code à dé-commenter si besoin de fichier CSS ou JS -->
-    <!--<link rel="stylesheet" href="style.css">-->
-    <!--<script src="main.js"></script>-->
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="css/bootstrap.css">
 </head>
 
 <body>
-    <nav>
-        <a href="..">🏠 Index</a> / TP4
-    </nav>
-    <h1>TP4</h1>
-    <!-- Add your site or application content here -->
-    <p>Hello world! This is HTML5 Boilerplate.</p>
-    <img src="../galilee.png" alt="Logo Galilee" />
-</body>
 
+<div class="container mt-5">
+
+    <h1 class="mb-4">Formulaire de contact</h1>
+
+    <form id="contactForm">
+
+        <!-- Nom -->
+        <div class="row mb-3">
+            <div class="form-group col-2">
+                <label for="name">Nom</label>
+            </div>
+
+            <div class="form-group col">
+                <input
+                    type="text"
+                    class="form-control"
+                    id="name"
+                    minlength="5"
+                    required
+                    onkeyup="calcNbChar(this.id)"
+                >
+            </div>
+
+            <div class="form-group col-1" data-count>
+                0 car.
+            </div>
+        </div>
+
+        <!-- Prénom -->
+        <div class="row mb-3">
+            <div class="form-group col-2">
+                <label for="firstname">Prénom</label>
+            </div>
+
+            <div class="form-group col">
+                <input
+                    type="text"
+                    class="form-control"
+                    id="firstname"
+                    minlength="5"
+                    required
+                    onkeyup="calcNbChar(this.id)"
+                >
+            </div>
+
+            <div class="form-group col-1" data-count>
+                0 car.
+            </div>
+        </div>
+
+        <!-- Date de naissance -->
+        <div class="row mb-3">
+            <div class="form-group col-2">
+                <label for="birthday">Date de naissance</label>
+            </div>
+
+            <div class="form-group col">
+                <input
+                    type="date"
+                    class="form-control"
+                    id="birthday"
+                    required
+                    onkeyup="calcNbChar(this.id)"
+                >
+            </div>
+
+            <div class="form-group col-1" data-count>
+                0 car.
+            </div>
+        </div>
+
+        <!-- Adresse -->
+        <div class="row mb-3">
+            <div class="form-group col-2">
+                <label for="address">Adresse postale</label>
+            </div>
+
+            <div class="form-group col">
+                <input
+                    type="text"
+                    class="form-control"
+                    id="address"
+                    minlength="5"
+                    required
+                    onkeyup="calcNbChar(this.id)"
+                >
+            </div>
+
+            <div class="form-group col-1" data-count>
+                0 car.
+            </div>
+        </div>
+
+        <!-- Email -->
+        <div class="row mb-3">
+            <div class="form-group col-2">
+                <label for="email">Adresse mail</label>
+            </div>
+
+            <div class="form-group col">
+                <input
+                    type="email"
+                    class="form-control"
+                    id="email"
+                    required
+                    onkeyup="calcNbChar(this.id)"
+                >
+            </div>
+
+            <div class="form-group col-1" data-count>
+                0 car.
+            </div>
+        </div>
+
+        <!-- Boutons -->
+        <div class="mb-4">
+            <button type="submit" class="btn btn-primary">
+                Ajouter
+            </button>
+
+            <button type="button" id="reset" class="btn btn-danger">
+                Reset
+            </button>
+
+            <button type="button" id="gps" class="btn btn-success">
+                GPS
+            </button>
+        </div>
+
+    </form>
+
+    <!-- Carte -->
+    <div class="mb-4">
+        <h2>Localisation</h2>
+        <div id="map"></div>
+    </div>
+
+    <!-- Liste des contacts -->
+    <h2>Liste des contacts</h2>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Date de naissance</th>
+                <th>Adresse</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        </tbody>
+    </table>
+
+</div>
+
+<!-- Bootstrap JS -->
+<script src="js/bootstrap.bundle.js"></script>
+
+<!-- Scripts du TP4 -->
+<script src="js/gps.js"></script>
+<script src="js/store.js"></script>
+<script src="js/form-validation.js"></script>
+
+</body>
 </html>
