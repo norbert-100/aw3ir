@@ -1,39 +1,225 @@
-<!doctype html>
-<html>
+
+<!DOCTYPE html>
+<html lang="fr">
 
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <title>TP5</title>
-    <meta name="description" content="">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <!-- Place favicon.ico in the root directory -->
+  <title>TP5 - Application Météo</title>
 
-    <style>
-        body {
-            background-color: #e9ebee;
-            font-family: system, -apple-system, ".SFNSText-Regular", "San Francisco", "Roboto", "Segoe UI", "Helvetica Neue", "Lucida Grande", sans-serif;
-            font-size: 16px;
-            margin: 0 auto;
-            max-width: 800px;
-        }
-    </style>
+  <!-- CSS Bootstrap -->
+  <link rel="stylesheet" href="css/bootstrap.css">
 
-    <!-- Code à dé-commenter si besoin de fichier CSS ou JS -->
-    <!--<link rel="stylesheet" href="style.css">-->
-    <!--<script src="main.js"></script>-->
+  <!-- CSS Weather Icons -->
+  <link rel="stylesheet" href="css/weather-icons.min.css">
 </head>
 
 <body>
-    <nav>
-        <a href="..">🏠 Index</a> / TP5
-    </nav>
-    <h1>TP5</h1>
-    <!-- Add your site or application content here -->
-    <p>Hello world! This is HTML5 Boilerplate.</p>
-    <img src="../galilee.png" alt="Logo Galilee" />
-</body>
 
+  <div id="weatherApp" class="container">
+   <nav class="navbar navbar-light bg-light mb-2">
+  <a class="navbar-brand" href="#">Météo</a>
+
+  <button
+    class="navbar-toggler"
+    type="button"
+    data-bs-toggle="collapse"
+    data-bs-target="#menuMeteo"
+  >
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="menuMeteo">
+    <ul class="navbar-nav">
+      <li class="nav-item">
+        <a class="nav-link" href="#">Accueil</a>
+      </li>
+    </ul>
+  </div>
+</nav>
+    <!-- Titre -->
+    <h1 class="mt-4 mb-4">
+      WebApp Météo ☀️
+    </h1>
+
+    <!-- Formulaire d'ajout de ville -->
+    <form v-on:submit="addCity">
+
+      <div class="input-group">
+
+        <input
+          type="search"
+          class="form-control"
+          v-model="formCityName"
+          placeholder="Search for..."
+          required
+        >
+
+        <button class="btn btn-primary" type="submit">
+          Go!
+        </button>
+
+      </div>
+
+      <small class="text-muted">
+        {{formCityName.length}} car.
+      </small>
+
+      <div
+        class="alert alert-danger"
+        role="alert"
+        v-if="messageForm != ''"
+      >
+        {{messageForm}}
+      </div>
+
+    </form>
+
+    <!-- Liste des villes -->
+    <h4 class="mt-4">
+      Liste des villes ({{cityList.length}})
+    </h4>
+
+    <ul class="list-group">
+
+      <a
+        v-for="city in cityList"
+        v-on:click="meteo(city)"
+        class="list-group-item d-flex justify-content-between align-items-center"
+      >
+        {{city.name}}
+
+        <button
+          v-on:click.stop="remove(city)"
+          class="btn btn-secondary btn-sm"
+          title="Supprimer de la liste"
+        >
+          &times;
+        </button>
+
+      </a>
+
+    </ul>
+
+    <div
+      class="alert alert-primary mt-3"
+      role="alert"
+      v-if="cityList.length == 0"
+    >
+      Aucune ville de saisie !
+    </div>
+
+    <!-- Chargement de la météo -->
+    <div
+      v-if="cityWeatherLoading"
+      class="alert alert-info mt-3"
+    >
+      Chargement de la météo...
+    </div>
+
+    <!-- Message d'erreur -->
+    <div
+      v-if="message"
+      class="alert alert-danger mt-3"
+    >
+      {{message}}
+    </div>
+
+    <!-- Carte météo -->
+    <div v-if="cityWeather" class="mt-4">
+
+      <div class="card mx-auto" style="width: 18rem;">
+
+        <!-- Nom de la ville et heure -->
+        <div class="card-header">
+          {{cityWeather.name}} @{{cityWheaterDate}}
+        </div>
+
+        <!-- Carte OpenStreetMap -->
+        <iframe
+          class="card-img-top"
+          width="100%"
+          height="160"
+          frameborder="0"
+          scrolling="no"
+          v-bind:src="'https://www.openstreetmap.org/export/embed.html?bbox=' + openStreetMapArea + '&layer=mapnik&marker=' + cityWeather.coord.lat + '%2C' + cityWeather.coord.lon"
+        >
+        </iframe>
+
+        <!-- Température et description -->
+        <div class="card-body">
+
+          <h5 class="card-title">
+
+            <i
+              v-bind:class="'wi wi-owm-day-' + cityWeather.weather[0].id"
+            ></i>
+
+            {{cityWeather.main.temp}}<i class="wi wi-celsius"></i>
+
+          </h5>
+
+          <p class="card-text">
+            {{cityWeather.weather[0].description}}
+          </p>
+
+        </div>
+
+        <!-- Informations météo -->
+        <ul class="list-group list-group-flush">
+
+          <!-- Nuages -->
+          <li class="list-group-item">
+            <i class="wi wi-cloud"></i>
+            Nuage: {{cityWeather.clouds.all}}%
+          </li>
+
+          <!-- Humidité -->
+          <li class="list-group-item">
+            <i class="wi wi-humidity"></i>
+            Humidité: {{cityWeather.main.humidity}}%
+          </li>
+
+          <!-- Vent -->
+          <li class="list-group-item">
+            <i class="wi wi-windy"></i>
+            Vent: {{cityWeather.wind.speed}} km/h
+          </li>
+
+          <!-- Lever du soleil -->
+          <li class="list-group-item">
+            <i class="wi wi-sunrise"></i>
+            Levé du soleil: {{cityWheaterSunrise}}
+          </li>
+
+          <!-- Coucher du soleil -->
+          <li class="list-group-item">
+            <i class="wi wi-sunset"></i>
+            Couché du soleil: {{cityWheaterSunset}}
+          </li>
+
+        </ul>
+
+      </div>
+
+      <!-- Légende -->
+      <p class="text-center mx-auto" style="width: 18rem;">
+        Carte météo
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- Chargement des bibliothèques -->
+  <!-- Vue doit être chargé avant main.js -->
+  <script src="js/libs/vue.js"></script>
+
+  <script src="js/libs/bootstrap.bundle.js"></script>
+
+  <!-- Code de l'application -->
+  <script src="main.js"></script>
+
+</body>
 </html>
