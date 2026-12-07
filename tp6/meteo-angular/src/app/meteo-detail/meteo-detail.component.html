@@ -1,0 +1,49 @@
+<h2>Météo de {{ cityName }}</h2>
+
+ <div *ngIf="weather">
+  <h3>{{ weather.name }}</h3>
+
+  <p>Température : {{ weather.main.temp }} °C</p>
+  <p>Température ressentie : {{ weather.main.feels_like }} °C</p>
+  <p>Humidité : {{ weather.main.humidity }} %</p>
+  <p>Pression : {{ weather.main.pressure }} hPa</p>
+  <p>Météo : {{ weather.weather[0].description }}</p>
+  <p>Vent : {{ weather.wind.speed }} m/s</p>
+  <p>Latitude : {{ weather.coord.lat }}</p>
+  <p>Longitude : {{ weather.coord.lon }}</p>
+  <p>Couverture nuageuse : {{ weather.clouds.all }} %</p>
+  <p>Lever du soleil : {{ weather.sys.sunrise * 1000 | date:'HH:mm' }}</p>
+  <p>Coucher du soleil : {{ weather.sys.sunset * 1000 | date:'HH:mm' }}</p>
+  </div>
+
+<p *ngIf="!weather">Chargement des données météo...</p>
+<hr>
+
+<h2>Prévisions météo sur 5 jours</h2>
+
+<div *ngIf="previsions">
+  <div class="row">
+    <div
+      class="col-md-4 mb-3"
+      *ngFor="let item of previsions.list"
+    >
+      <div class="card p-3">
+        <h5>{{ item.dt * 1000 | date:'dd/MM/yyyy HH:mm' }}</h5>
+
+        <p>Température : {{ item.main.temp }} °C</p>
+
+        <p>Température ressentie : {{ item.main.feels_like }} °C</p>
+
+        <p>Humidité : {{ item.main.humidity }} %</p>
+
+        <p>Météo : {{ item.weather[0].description }}</p>
+
+        <p>Vent : {{ item.wind.speed }} m/s</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p *ngIf="!previsions">
+  Chargement des prévisions...
+</p>

@@ -1,0 +1,60 @@
+:host {
+  display: block;
+  padding: 5px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+nav {
+  background: #e9ecef;
+  padding: 8px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+.breadcrumb {
+  margin-bottom: 0;
+  background: transparent;
+}
+
+form {
+  margin-bottom: 15px;
+}
+
+.input-group .form-control {
+  border-radius: 4px 0 0 4px;
+}
+
+.input-group .btn {
+  border-radius: 0 4px 4px 0;
+}
+
+.city-title {
+  font-size: 19px;
+  font-weight: 600;
+  margin: 18px 0 12px;
+}
+
+.list-group-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+}
+
+.list-group-item a {
+  text-decoration: none;
+  color: #337ab7;
+}
+
+.list-group-item .btn {
+  min-width: 28px;
+}
+
+pre {
+  margin-top: 15px;
+  font-size: 12px;
+  background: #f5f5f5;
+  padding: 8px;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}

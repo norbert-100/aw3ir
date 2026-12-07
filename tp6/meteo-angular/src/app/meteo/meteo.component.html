@@ -1,0 +1,70 @@
+
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item active" aria-current="page">🏠</li>
+  </ol>
+</nav>
+
+<form (ngSubmit)="onSubmit()">
+  <div class="input-group">
+    <input
+      type="search"
+      placeholder="Ville ..."
+      id="name"
+      name="name"
+      class="form-control"
+      required
+      minlength="3"
+      [(ngModel)]="city.name"
+      #name="ngModel"
+    />
+
+    <span class="input-group-btn">
+      <button class="btn btn-primary" type="submit" [disabled]="!name.valid">
+        Go!
+      </button>
+    </span>
+  </div>
+
+  <small *ngIf="city.name" class="text-muted">
+    {{city.name.length}} caractères
+  </small>
+
+  <div
+    *ngIf="name.invalid && (name.dirty || name.touched)"
+    class="alert alert-danger"
+  >
+    <div *ngIf="name.errors && name.errors['required']">
+      La saisie de la ville est obligatoire
+    </div>
+    <div *ngIf="name.errors && name.errors['minlength']">
+      Doit contenit au moins 3 caratères.
+    </div>
+  </div>
+</form>
+ 
+<h2 class="city-title">
+  Liste des villes ({{ cityList.length }})
+</h2>
+
+<div *ngIf="cityList.length > 0; else noCity">
+  <ul class="list-group">
+    <li class="list-group-item" *ngFor="let city of cityList">
+      <a routerLink="/meteo/{{city.name}}">
+        {{city.name}}
+      </a>
+
+      <button class="btn btn-danger btn-sm" (click)="remove(city)">
+        X
+      </button>
+    </li>
+  </ul>
+</div>
+
+<ng-template #noCity>
+  <div class="alert alert-info">
+    Aucune ville dans la liste
+  </div>
+</ng-template>
+
+<pre>{{cityList | json}}</pre>
